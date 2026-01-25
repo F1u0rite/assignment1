@@ -6,16 +6,16 @@
 ## 1. System Information
 
 **Computer model:**  
-_Macbook Pro M4 Pro & Desktop_
+Macbook Pro M4 Pro & Desktop
 
 **CPU / RAM:**  
-_Macbook: M4 Pro 24G RAM; Desktop: INTEL i5-12400f 16G RAM_
+Macbook: M4 Pro 24G RAM; Desktop: INTEL i5-12400f 16G RAM
 
 **Host OS:**  
-_Macbook: macOS Sequoia; Desktop: Windows 11_
+Macbook: macOS Sequoia; Desktop: Windows 11
 
 **Linux/ROS environment type:**  
-_Ubuntu in VM (VMware)_
+Ubuntu in VM (Parallels(Mac); VMware(Win))
 
 ---
 
@@ -24,7 +24,7 @@ _Ubuntu in VM (VMware)_
 ### 2.1 Steps Taken
 
 **Tool used:**  
-_conda_
+conda
 
 **Key commands you ran:**
 ```bash
@@ -34,7 +34,7 @@ pip install -r requirements.txt
 ```
 
 **Any deviations from the default instructions:**  
-_Installed catkin-pkg in the conda environment (via pip) to satisfy ROS-related Python dependency._
+Installed catkin_pkg in the conda environment (via pip) to satisfy ROS-related Python dependency.
 
 ### 2.2 Test Results
 
@@ -234,56 +234,45 @@ ros2 launch env_check_pkg env_check.launch.py
 
 ## 4. Problems Encountered and How I Solved Them
 
-> **Note:** Write 2–3 issues, even if small. This section is crucial — it demonstrates understanding and problem-solving.
-
-### Issue 1: [Write the exact error message or problem]
+### Issue 1: On ARM64 machines, Open3D version 0.19 is not available in the venv environment.
 
 **Cause / diagnosis:**  
-_[Explain what you think caused it]_
+Because precompiled wheels for this architecture are not provided. As a result, the installation fails or only older versions are available.
 
 **Fix:**  
-_[The exact command/config change you used to solve it]_
+To work around this, I switched to a conda environment because it provides better support for ARM64 and offers prebuilt packages through conda channels.
 
 ```bash
-[Your fix command/code here]
+cd ~
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh
+bash Miniconda3-latest-Linux-aarch64.sh
+source ~/.bashrc
+```
+
+```bash
+cd ~
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh
+source ~/.bashrc
+```
+
+
+**Reference:**  
+I pasted the error message from the terminal into ChatGPT, which then suggest a solution for installing the conda environment instead of using venv environment.
+
+### Issue 2: In the conda environment, colcon build cannot build successfully.
+
+**Cause / diagnosis:**  
+Missing the catkin_pkg package.
+
+**Fix:**  
+
+```bash
+conda install -c conda-forge catkin_pkg -y
 ```
 
 **Reference:**  
-_[Official ROS docs? StackOverflow? AI assistant? Something else?]_
-
----
-
-### Issue 2: [Another real error or roadblock]
-
-**Cause / diagnosis:**  
-_[Explain what you think caused it]_
-
-**Fix:**  
-_[The exact command/config change you used to solve it]_
-
-```bash
-[Your fix command/code here]
-```
-
-**Reference:**  
-_[Official ROS docs? StackOverflow? AI assistant? Something else?]_
-
----
-
-### Issue 3 (Optional): [Title]
-
-**Cause / diagnosis:**  
-_[Explain what you think caused it]_
-
-**Fix:**  
-_[The exact command/config change you used to solve it]_
-
-```bash
-[Your fix command/code here]
-```
-
-**Reference:**  
-_[Official ROS docs? StackOverflow? AI assistant? Something else?]_
+I pasted the error message from the terminal into ChatGPT, which then provided a solution for installing the missing package in the conda environment.
 
 ---
 
@@ -297,14 +286,92 @@ Choose one of the issues above and document how you used AI to solve it.
 
 **Your prompt:**
 ```
-[Copy-paste your actual message to the AI, not a summary]
+(lae-o3d19) fluorite@fluorite:~/PolyU-AAE5303-env-smork-test$ cd ~/PolyU-AAE5303-env-smork-test/ros2_ws
+colcon build --event-handlers console_direct+ --executor sequential
+Starting >>> env_check_pkg
+-- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found rclcpp: 16.0.17 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.9 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found ament_lint_auto: 0.12.14 (/opt/ros/humble/share/ament_lint_auto/cmake)
+Traceback (most recent call last):
+  File "/opt/ros/humble/share/ament_cmake_core/cmake/core/package_xml_2_cmake.py", line 22, in <module>
+    from catkin_pkg.package import parse_package_string
+ModuleNotFoundError: No module named 'catkin_pkg'
+CMake Error at /opt/ros/humble/share/ament_cmake_core/cmake/core/ament_package_xml.cmake:95 (message):
+  execute_process(/home/fluorite/miniforge3/envs/lae-o3d19/bin/python3
+  /opt/ros/humble/share/ament_cmake_core/cmake/core/package_xml_2_cmake.py
+  /home/fluorite/PolyU-AAE5303-env-smork-test/ros2_ws/src/env_check_pkg/package.xml
+  /home/fluorite/PolyU-AAE5303-env-smork-test/ros2_ws/build/env_check_pkg/ament_cmake_core/package.cmake)
+  returned error code 1
+Call Stack (most recent call first):
+  /opt/ros/humble/share/ament_cmake_core/cmake/core/ament_package_xml.cmake:49 (_ament_package_xml)
+  /opt/ros/humble/share/ament_lint_auto/cmake/ament_lint_auto_find_test_dependencies.cmake:31 (ament_package_xml)
+  CMakeLists.txt:28 (ament_lint_auto_find_test_dependencies)
+
+
+-- Configuring incomplete, errors occurred!
+See also "/home/fluorite/PolyU-AAE5303-env-smork-test/ros2_ws/build/env_check_pkg/CMakeFiles/CMakeOutput.log".
+--- stderr: env_check_pkg
+Traceback (most recent call last):
+  File "/opt/ros/humble/share/ament_cmake_core/cmake/core/package_xml_2_cmake.py", line 22, in <module>
+    from catkin_pkg.package import parse_package_string
+ModuleNotFoundError: No module named 'catkin_pkg'
+CMake Error at /opt/ros/humble/share/ament_cmake_core/cmake/core/ament_package_xml.cmake:95 (message):
+  execute_process(/home/fluorite/miniforge3/envs/lae-o3d19/bin/python3
+  /opt/ros/humble/share/ament_cmake_core/cmake/core/package_xml_2_cmake.py
+  /home/fluorite/PolyU-AAE5303-env-smork-test/ros2_ws/src/env_check_pkg/package.xml
+  /home/fluorite/PolyU-AAE5303-env-smork-test/ros2_ws/build/env_check_pkg/ament_cmake_core/package.cmake)
+  returned error code 1
+Call Stack (most recent call first):
+  /opt/ros/humble/share/ament_cmake_core/cmake/core/ament_package_xml.cmake:49 (_ament_package_xml)
+  /opt/ros/humble/share/ament_lint_auto/cmake/ament_lint_auto_find_test_dependencies.cmake:31 (ament_package_xml)
+  CMakeLists.txt:28 (ament_lint_auto_find_test_dependencies)
+
+
+---
+Failed   <<< env_check_pkg [0.20s, exited with code 1]
+
+Summary: 0 packages finished [0.29s]
+  1 package failed: env_check_pkg
+  1 package had stderr output: env_check_pkg
 ```
 
 ### 5.2 Key helpful part of the AI's answer
 
 **AI's response (relevant part only):**
 ```
-[Quote only the relevant part of the AI's answer]
+报错已经非常明确了，而且好修：
+
+ament_cmake 在执行 package_xml_2_cmake.py 时，用的是你的 conda 环境里的 python3：
+/home/fluorite/miniforge3/envs/lae-o3d19/bin/python3
+这个 python 里缺少 catkin_pkg，于是：
+ModuleNotFoundError: No module named 'catkin_pkg'
+
+所以失败根因不是 ARM/x86，而是 ROS 构建链被 conda 的 Python 截胡了。
+
+✅ 修复方案（我推荐你用方案 A）
+方案 A：在 conda 环境里装 catkin_pkg（最简单、最不折腾）
+
+在 (lae-o3d19) 里执行：
+
+conda install -c conda-forge catkin_pkg -y
+
+
+然后清理并重编：
+
+cd ~/PolyU-AAE5303-env-smork-test/ros2_ws
+rm -rf build install log
+colcon build --event-handlers console_direct+ --executor sequential
+
+
+这会让 conda 的 python3 能 import catkin_pkg，ament_cmake 的脚本就能继续跑。
 ```
 
 ### 5.3 What you changed or ignored and why
@@ -315,18 +382,18 @@ Explain briefly:
 - Did you double-check with official docs?
 
 **Your explanation:**  
-_[Write your analysis here]_
+The AI correctly identified that the build failure was caused by a missing catkin_pkg module in the active conda environment. I chose to install catkin_pkg via conda-forge (Option A), as it safely resolved the issue without changing the environment structure. The solution was consistent with ROS 2 build requirements and was verified by a successful colcon build. No unsafe recommendations were made.
 
 ### 5.4 Final solution you applied
 
 Show the exact command or file edit that fixed the problem:
 
 ```bash
-[Your final command/code here]
+conda install -c conda-forge catkin_pkg -y
 ```
 
 **Why this worked:**  
-_[Brief explanation]_
+This worked because the ROS 2 build system invoked the Python interpreter from the active conda environment, and installing catkin_pkg into that environment ensured the required module was available when ament_cmake parsed the package.xml file.
 
 ---
 
@@ -341,7 +408,7 @@ Short but thoughtful:
 
 **Your reflection:**
 
-_[Write your 3-5 sentence reflection here]_
+Through this Ubuntu 22.04 environment setup, I learned that ROS, Python virtual environments, and system-level dependencies are tightly coupled, so isolation and version matching are critical. What surprised me was that issues like missing catkin_pkg/ament_package or unavailable Open3D builds were often not coding mistakes, but caused by architecture constraints and differences between installation channels. Next time I will make backups first, read error logs more carefully, and verify AI suggestions against official documentation before applying changes. After repeatedly troubleshooting build and dependency errors, I feel much more confident debugging ROS/Python issues and I now approach problems with a more systematic workflow.
 
 ---
 
@@ -356,7 +423,7 @@ SUN Jiaming
 25043507G
 
 **Date:**  
-_[Date of submission]_
+1/26/2026
 
 ---
 
@@ -364,13 +431,13 @@ _[Date of submission]_
 
 Before submitting, ensure you have:
 
-- [ ] Filled in all system information
-- [ ] Included actual terminal outputs (not just screenshots)
-- [ ] Provided at least 2 screenshots (Python tests + ROS talker/listener)
-- [ ] Documented 2–3 real problems with solutions
-- [ ] Completed the AI usage section with exact prompts
-- [ ] Written a thoughtful reflection (3–5 sentences)
-- [ ] Signed the declaration
+- [✅] Filled in all system information
+- [✅] Included actual terminal outputs (not just screenshots)
+- [✅] Provided at least 2 screenshots (Python tests + ROS talker/listener)
+- [✅] Documented 2–3 real problems with solutions
+- [✅] Completed the AI usage section with exact prompts
+- [✅] Written a thoughtful reflection (3–5 sentences)
+- [✅] Signed the declaration
 
 ---
 
