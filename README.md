@@ -133,7 +133,7 @@ python scripts/test_open3d_pointcloud.py
 
 **Screenshot:**  
 
-![Python Tests Passing](~/fluorite/Pictures/Screenshots/assignment1-1.png)
+![Python Tests Passing](screenshots/assignment1-1.png)
 
 ---
 
@@ -226,9 +226,8 @@ ros2 launch env_check_pkg env_check.launch.py
 ```
 
 **Screenshot:**  
-_[Include one screenshot showing talker + listener running]_
 
-![Talker and Listener Running](path/to/your/screenshot.png)
+![Talker and Listener Running](screenshots/assignment1-2.png)
 
 ---
 
