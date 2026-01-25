@@ -166,8 +166,9 @@ use_rosws_5303 () {
 ```
 
 ```bash
-use_rosws_5303 ~/AAE5303/assignment1/ros2_ws
 cd ~/AAE5303/assignment1/ros2_ws
+conda activate aae5303
+source /opt/ros/humble/setup.bash
 colcon build
 ```
 
@@ -349,10 +350,10 @@ _[Write your 3-5 sentence reflection here]_
 ✅ **I confirm that I performed this setup myself and all screenshots/logs reflect my own environment.**
 
 **Name:**  
-_[Your name]_
+SUN Jiaming
 
 **Student ID:**  
-_[Your student ID]_
+25043507G
 
 **Date:**  
 _[Date of submission]_
