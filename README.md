@@ -133,7 +133,7 @@ python scripts/test_open3d_pointcloud.py
 
 **Screenshot:**  
 
-![Python Tests Passing](screenshots/assignment1-1.png)
+![Python Tests Passing](screenshot/assignment1-1.png)
 
 ---
 
@@ -227,7 +227,7 @@ ros2 launch env_check_pkg env_check.launch.py
 
 **Screenshot:**  
 
-![Talker and Listener Running](screenshots/assignment1-2.png)
+![Talker and Listener Running](screenshot/assignment1-2.png)
 
 ---
 
